@@ -1,0 +1,17 @@
+<h2>Products</h2>
+<button onclick="loadProducts()">Load Products</button>
+
+<ul id="list"></ul>
+
+<script>
+function loadProducts() {
+    fetch("http://localhost:5000/products")
+    .then(res => res.json())
+    .then(data => {
+        list.innerHTML = "";
+        data.forEach(p => {
+            list.innerHTML += `<li>${p.name} - ₹${p.price}</li>`;
+        });
+    });
+}
+</script>

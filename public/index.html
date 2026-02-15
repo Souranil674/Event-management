@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Management</title>
+</head>
+<body>
+
+<h2>User Signup</h2>
+
+<input id="name" placeholder="Name"><br><br>
+<input id="email" placeholder="Email"><br><br>
+<input id="password" placeholder="Password"><br><br>
+
+<button onclick="signup()">Signup</button>
+
+<p id="msg"></p>
+
+<script>
+function signup() {
+    fetch("http://localhost:5000/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            name: name.value,
+            email: email.value,
+            password: password.value
+        })
+    })
+    .then(res => res.text())
+    .then(data => msg.innerText = data);
+}
+</script>
+
+</body>
+</html>
